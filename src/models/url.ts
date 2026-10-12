@@ -11,6 +11,10 @@ const urlSchema = new mongoose.Schema({
         type: String, 
         required: true
     },
+    numberOfClicks: {
+        type: Number,
+        default: 0
+    },
     visitHistory: [{timeStamp: {type: Number}}]
 }, 
 
@@ -18,6 +22,6 @@ const urlSchema = new mongoose.Schema({
 )
 
 
-const dbModel = mongoose.model("url", urlSchema)
+const dbModel = mongoose.model("url", urlSchema) //url is the name of the collection inside db, in mongodb it will be changed to urls, where s is appended to the name.
 
 export const model = dbModel
