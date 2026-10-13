@@ -19,6 +19,7 @@ app.set('views', path.resolve("./src/views"))
 
 //middlewares -> they have to be in order and before any routes in the file
 app.use(express.json())
+app.use(express.urlencoded({ extended: true })) // this is to encode form data from home.ejs
 
 app.use("/", homeRouter)
 app.use("/url", urlRouter)

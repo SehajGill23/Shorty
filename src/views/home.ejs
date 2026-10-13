@@ -3,9 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
+    <title>Short URL Generator</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .card {
+            width: min(100%, 480px);
+            padding: 32px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 { margin-top: 0; text-align: center; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            border: 0;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1d4ed8; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        th { background: #f9fafb; font-size: 14px; }
+        td { font-size: 14px; }
+        td a { color: #2563eb; }
+    </style>
 </head>
 <body>
-    <h1> Hey, From the Server!</h1>
+    <main class="card">
+        <h1>Short URL Generator</h1>
+        <form action="/url" method="POST">
+            <label for="url">Enter your URL</label>
+
+          <!--now name= "url" is basically that req.body.url that we are using in the post req -->
+            <input id="url" name="url" type="url" placeholder="https://example.com" required>
+            <button type="submit">Generate</button>
+        </form>
+           <% if(locals.id) { %>
+            <p> URL Generated: http://localhost:8001/<%= locals.id %> </p>
+        <% } %>
+    </main>
+
+        <main class="card">
+        <h1>Short URL Analytics</h1>
+        <% if(locals.db) { %> <!--We are sending db variable from the home page route which is basically mongoDB model-->
+            <table>
+                <thead>
+                    <tr>
+                        <th>S. No.</th>
+                        <th>Column</th>
+                        <th>Link</th>
+                        <th>Redirect</th>
+                        <th>Clicks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% locals.db.forEach((url, index) => { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= url.shortId %></td>
+                            <td><a href="/<%= url.shortId %>">/<%= url.shortId %></a></td>
+                            <td><%= url.redirectUlr %></td>
+                            <td><%= url.visitHistory.length || 0 %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+       <% }  %> 
+    </main>
+
 </body>
 </html>

@@ -6,6 +6,7 @@ import {nanoid} from "nanoid"
 const generateNewShortURL = async (req: Request, res: Response) => {
     const body = req.body;
 
+    //we use this in the post req's body as the name url, that is in the form data
     if(!body.url) {
         res.status(400).json({error: "URL is required!"})
     }
@@ -17,7 +18,14 @@ const generateNewShortURL = async (req: Request, res: Response) => {
         visitHistory: []
     })
 
-    return res.json({id: shortId})
+    // Fetch the records again so the analytics table is also available
+    // when the form is submitted.
+    const mongoDataModel = await model.find({})
+
+    return res.render("home" , {
+        id: shortId,
+        db: mongoDataModel
+    })
 }
 
 
@@ -33,6 +41,7 @@ const getAnalytics = async (req: Request, res: Response) => {
     if(!isIdAvalible) {
         return res.status(404).json({error: "Id not found!"})
     }
+    console.log(isIdAvalible.visitHistory.length)
     
     const updateClicks = await model.findOneAndUpdate({shortId: paramShortId}, {numberOfClicks: isIdAvalible.visitHistory.length})
 
