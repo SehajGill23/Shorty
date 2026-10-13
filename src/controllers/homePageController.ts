@@ -6,7 +6,6 @@ const renderHomePage = async (req: Request, res: Response) => {
     return res.render("home" ,{db: mongoDataModel})
 }
 
-
 export {
     renderHomePage
 }

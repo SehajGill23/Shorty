@@ -1,9 +1,11 @@
 import express from "express"
-import {urlRouter} from "./routes/urlRoute.js"
 import path from "path"
+import {connectMongoDB} from "./connection.js"
+
+import {urlRouter} from "./routes/urlRoute.js"
 import {shortIdRouter}  from "./routes/shortIdRoute.js"
 import {homeRouter}  from "./routes/homeRoute.js"
-import {connectMongoDB} from "./connection.js"
+import {userRouter} from "./routes/userRoute.js"
 
 const app = express()
 const PORT: number = 8001
@@ -23,9 +25,8 @@ app.use(express.urlencoded({ extended: true })) // this is to encode form data f
 
 app.use("/", homeRouter)
 app.use("/url", urlRouter)
+app.use("/user", userRouter) // not a page, but to handle auth
 app.use("/:shortId", shortIdRouter)
-
-
 
 app.listen(PORT, () => {
     console.log(`App is litening on Port ${PORT}`)
