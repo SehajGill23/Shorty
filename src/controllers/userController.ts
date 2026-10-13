@@ -23,7 +23,7 @@ const handleUserSignUp = async (req: Request, res: Response) => {
         password : body.password,
     });
 
-    return res.redirect("/home")
+    return res.redirect("/login")
 }
 
 //handle login
@@ -46,7 +46,7 @@ const handleUserLogin = async (req: Request, res: Response) => {
 
         //send ui id in cookies
         res.cookie("uuid", sessionId)
-        return res.redirect("/home")
+        return res.redirect("/")
     } catch (err) {
         return res.status(500).send("Internal Server Error!")
     }
