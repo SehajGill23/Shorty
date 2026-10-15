@@ -5,22 +5,30 @@ import {nanoid} from "nanoid"
 
 const generateNewShortURL = async (req: Request, res: Response) => {
     const body = req.body;
-
+    const user = req.user // this is the user object we attach, with the req body in middleware/auth.ts
+    
     //we use this in the post req's body as the name url, that is in the form data
     if(!body.url) {
-        res.status(400).json({error: "URL is required!"})
+        return res.status(400).json({error: "URL is required!"})
     }
     const shortId = nanoid(8)
+
+    if (!user) {
+        return res.redirect("/login");
+    }
 
     await model.create( {
         shortId: shortId,
         redirectUlr: body.url,
-        visitHistory: []
+        visitHistory: [],
+        createdBy: user._id // we attach the user object's uniqye id the url's they create, so each user has their own data
     })
 
     // Fetch the records again so the analytics table is also available
     // when the form is submitted.
-    const mongoDataModel = await model.find({})
+    const mongoDataModel = await model.find({
+        createdBy: user._id
+    })
 
     return res.render("home" , {
         id: shortId,

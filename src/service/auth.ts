@@ -15,7 +15,6 @@ const setUser = (id: string, user: HydratedDocument<User>) => {
 }
 
 const getUser = (id: string) => {
-    console.log(id)
     return sessionIdToUserMap.get(id)
 }
 
