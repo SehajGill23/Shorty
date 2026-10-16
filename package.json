@@ -14,8 +14,10 @@
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.8",
     "ejs": "^7.0.1",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.1",
     "nanoid": "^6.0.2",
     "shortid": "^2.2.17",
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.4",
     "@types/shortid": "^2.2.0",
     "@types/uuid": "^10.0.0",

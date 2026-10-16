@@ -51,7 +51,7 @@ const getAnalytics = async (req: Request, res: Response) => {
     }
     console.log(isIdAvalible.visitHistory.length)
     
-    const updateClicks = await model.findOneAndUpdate({shortId: paramShortId}, {numberOfClicks: isIdAvalible.visitHistory.length})
+    const updateClicks = await model.findOneAndUpdate({shortId: paramShortId}, {numberOfClicks: isIdAvalible.visitHistory.length},   { returnDocument: "after" })
 
     return res.json({"Number of Clicks": updateClicks?.numberOfClicks, "Analytics" : updateClicks?.visitHistory })
 }

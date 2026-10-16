@@ -14,7 +14,7 @@ const redirectUrlFromShortId = async (req: Request, res: Response) => {
         const entry = await model.findOneAndUpdate(
             { shortId: paramShortId },
             { $push: { visitHistory: { timeStamp: Date.now() } } },
-            { new: true } // when visistHistory gets, updated the entry variable does not, to make sure it does we add this
+            { returnDocument: "after" }// when visistHistory gets, updated the entry variable does not, to make sure it does we add this
         );
 
         // { new: true }, with this now we can console log the updated entry

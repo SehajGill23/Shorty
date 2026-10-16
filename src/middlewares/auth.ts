@@ -1,7 +1,8 @@
 import type { Request, Response, NextFunction } from "express"
 import { getUser } from "../service/auth.js"
+import { model as userModel } from "../models/user.js";
 
-const restrictLoginUserOnly = (
+const restrictLoginUserOnly = async (
     req: Request,
     res: Response,
     next: NextFunction
@@ -18,25 +19,42 @@ const restrictLoginUserOnly = (
         return res.redirect("/login");
     }
 
-    req.user = user // we attach the user object that we got from hashset to the request object for future use
+     if (userUuid) {
+        const payload = getUser(userUuid);
+
+        if (payload && typeof payload !== "string" && "id" in payload) {
+            const user = await userModel.findById(payload.id);
+
+            if (user) {
+                req.user = user; // we attach the user object that we got from fetching the db, to the request object for future use
+            }
+        }
+    }
     next();
 };
 
 
-const checkAuth = (req: Request, res: Response, next: NextFunction ) => {
-        const userUuid = req.cookies?.uuid;
+const checkAuth = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    const userUuid = req.cookies?.uuid;
 
-        if (userUuid) {
-            const user = getUser(userUuid);
+    if (userUuid) {
+        const payload = getUser(userUuid);
+
+        if (payload && typeof payload !== "string" && "id" in payload) {
+            const user = await userModel.findById(payload.id);
 
             if (user) {
                 req.user = user;
             }
         }
+    }
 
-        next();
+    next();
 };
-
 
 export {
     restrictLoginUserOnly, checkAuth

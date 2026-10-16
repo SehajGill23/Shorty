@@ -33,19 +33,21 @@ const handleUserLogin = async (req: Request, res: Response) => {
     const password = body.password
 
     try {
-        const findInDb = await model.findOne({email, password})
-        if(!findInDb) {
+        const user = await model.findOne({email, password})
+        if(!user) {
             return res.render("login", {
                 error: "Inalid Username or Password!"
             })
         }
 
         //create a session id
-        const sessionId: string = uuidv4()
-        setUser(sessionId, findInDb)
+        // const sessionId: string = uuidv4() -> nopt doing it as now we are using jwt (stateless)
+
+
+        const token = setUser(user)
 
         //send ui id in cookies
-        res.cookie("uuid", sessionId)
+        res.cookie("uuid", token)
         return res.redirect("/")
     } catch (err) {
         return res.status(500).send("Internal Server Error!")
