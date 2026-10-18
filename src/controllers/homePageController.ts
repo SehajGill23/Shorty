@@ -10,10 +10,10 @@ const renderHomePage = async (req: Request, res: Response) => {
 
     try {
         const mongoDataModel = await model.find({createdBy: user._id})
-        return res.render("home" , {db: mongoDataModel})
+        return res.render("home" , {db: mongoDataModel, user})
 
     } catch(err) {
-        res.render("home")
+        res.render("home", {user})
     }
    
 }

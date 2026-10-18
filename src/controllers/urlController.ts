@@ -32,7 +32,8 @@ const generateNewShortURL = async (req: Request, res: Response) => {
 
     return res.render("home" , {
         id: shortId,
-        db: mongoDataModel
+        db: mongoDataModel,
+        user
     })
 }
 

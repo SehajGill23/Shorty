@@ -1,7 +1,25 @@
 import type {Request, Response} from "express"
 import { model } from "../models/user.js"
+import { model as urlModel} from "../models/url.js"
 import {v4 as uuidv4} from "uuid"
 import {getUser, setUser} from "../service/auth.js"
+
+const renderAdminPage = async (req: Request, res: Response) => {
+   const user = req.user
+    
+    if(!user || !user._id ) {
+    return res.redirect("/login")
+    }
+
+    try {
+        const mongoDataModel = await urlModel.find({})
+        return res.render("admin" , {db: mongoDataModel})
+
+    } catch(err) {
+        res.render("admin")
+    }
+    
+}
 
 //render sign up page
 const renderSignUpPage = async (req: Request, res: Response) => {
@@ -47,7 +65,7 @@ const handleUserLogin = async (req: Request, res: Response) => {
         const token = setUser(user)
 
         //send ui id in cookies
-        res.cookie("uuid", token)
+        res.cookie("token", token)
         return res.redirect("/")
     } catch (err) {
         return res.status(500).send("Internal Server Error!")
@@ -60,4 +78,5 @@ export {
     renderLoginPage,
     renderSignUpPage,
     handleUserLogin,
+    renderAdminPage
 }

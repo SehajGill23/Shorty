@@ -10,6 +10,7 @@ type User = {
     name: string;
     email: string;
     password: string;
+    role: string
 };
 
 //jwt payload
@@ -27,7 +28,8 @@ const setUser = (user: HydratedDocument<User>) => {
 
     const jwtPayload = {
         id: user._id,
-        email: user.email
+        email: user.email,
+        role: user.role
     }
 
     if (!JWT_SECRET) {

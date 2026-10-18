@@ -8,6 +8,7 @@ type User = {
     name: string;
     email: string;
     password: string;
+    role: string
 };
 
 // Adds custom type definitions to TypeScript's global type system.

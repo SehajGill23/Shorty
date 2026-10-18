@@ -5,7 +5,6 @@ import { model } from "../models/url.js"
 
 const redirectUrlFromShortId = async (req: Request, res: Response) => {
     const paramShortId = req.params.shortId
-    console.log("id", paramShortId)
 
     if (typeof paramShortId !== "string") {
         return res.status(400).json({ error: "Invalid short URL" });

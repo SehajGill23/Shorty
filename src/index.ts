@@ -1,13 +1,13 @@
 import express from "express"
 import path from "path"
-import {connectMongoDB} from "./connection.js"
+import { connectMongoDB } from "./connection.js"
 import cookieParser from 'cookie-parser'
 
-import {urlRouter} from "./routes/urlRoute.js"
-import {shortIdRouter}  from "./routes/shortIdRoute.js"
-import {homeRouter}  from "./routes/homeRoute.js"
-import {userRouter} from "./routes/userRoute.js"
-import {restrictLoginUserOnly, checkAuth} from "./middlewares/auth.js"
+import { urlRouter } from "./routes/urlRoute.js"
+import { shortIdRouter } from "./routes/shortIdRoute.js"
+import { homeRouter } from "./routes/homeRoute.js"
+import { userRouter } from "./routes/userRoute.js"
+import { checkForAuthentication, restrictTo } from "./middlewares/auth.js"
 
 const app = express()
 const PORT: number = 8001
@@ -24,11 +24,13 @@ app.set('views', path.resolve("./src/views"))
 //middlewares -> they have to be in order and before any routes in the file
 app.use(express.json())
 app.use(express.urlencoded({ extended: true })) // this is to encode form data from home.ejs
-app.use (cookieParser()) //cookie parser middleware -required so that req can parse the cookie
+app.use(cookieParser()) //cookie parser middleware -required so that req can parse the cookie
+app.use(checkForAuthentication);
 
-app.use("/", checkAuth, homeRouter)
-app.use("/url", restrictLoginUserOnly, urlRouter) // now every request will pass through the restricLoginUserOnly custom middleware first and then on urlRouter
 app.use("/user", userRouter) // not a page, but to handle auth
+
+app.use("/", homeRouter)
+app.use("/url", restrictTo(['NORMAL', 'ADMIN']), urlRouter) // now every request will pass through the restricLoginUserOnly custom middleware first and then on urlRouter
 app.use("/:shortId", shortIdRouter)
 
 app.listen(PORT, () => {

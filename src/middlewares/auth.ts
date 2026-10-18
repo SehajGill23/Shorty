@@ -2,60 +2,41 @@ import type { Request, Response, NextFunction } from "express"
 import { getUser } from "../service/auth.js"
 import { model as userModel } from "../models/user.js";
 
-const restrictLoginUserOnly = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
-    const userUuid = req.cookies?.uuid;
 
-    if (!userUuid) {
-        return res.redirect("/login");
-    }
 
-    const user = getUser(userUuid);
+const checkForAuthentication = async (req: Request, res: Response, next: NextFunction) => {
+    const token = req.cookies?.token;
+    if (!token) return res.redirect("/login");
 
-    if (!user) {
-        return res.redirect("/login");
-    }
+    const payload = getUser(token);
 
-     if (userUuid) {
-        const payload = getUser(userUuid);
+    if (payload && typeof payload !== "string" && "id" in payload) {
 
-        if (payload && typeof payload !== "string" && "id" in payload) {
+        try {
             const user = await userModel.findById(payload.id);
-
-            if (user) {
-                req.user = user; // we attach the user object that we got from fetching the db, to the request object for future use
-            }
-        }
-    }
-    next();
-};
-
-
-const checkAuth = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
-    const userUuid = req.cookies?.uuid;
-
-    if (userUuid) {
-        const payload = getUser(userUuid);
-
-        if (payload && typeof payload !== "string" && "id" in payload) {
-            const user = await userModel.findById(payload.id);
-
             if (user) {
                 req.user = user;
             }
         }
-    }
+        catch (err) {
+            res.end(err)
+        }
 
+    }
     next();
-};
+}
+
+
+const restrictTo = (roles: string[]) => {
+    return (req: Request, res: Response, next: NextFunction) => {
+        if (!req.user) return res.redirect("/login")
+        if (!roles.includes(req.user.role)) return res.end('Unauthorized')
+        next();
+    }
+}
 
 export {
-    restrictLoginUserOnly, checkAuth
+    // restrictLoginUserOnly, checkAuth,
+    checkForAuthentication,
+    restrictTo
 }

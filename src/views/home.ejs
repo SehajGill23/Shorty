@@ -1,104 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Short URL Generator</title>
+    <title>Dashboard | Shorty</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box
+        }
 
         body {
             margin: 0;
             min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            font-family: Arial, sans-serif;
-            background: #f3f4f6;
-            color: #1f2937;
+            font-family: 'DM Sans', sans-serif;
+            color: #172033;
+            background: #f7f8fc
         }
 
-        .card {
-            width: min(100%, 480px);
-            padding: 32px;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(24px, calc((100% - 1120px)/2));
+            background: #fff;
+            border-bottom: 1px solid #eaecf0
         }
 
-        h1 { margin-top: 0; text-align: center; }
-        label { display: block; margin-bottom: 8px; font-weight: 600; }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 16px;
+        .logo {
+            color: #635bff;
+            font: 700 25px 'Space Grotesk';
+            letter-spacing: -.05em
         }
 
-        button {
-            width: 100%;
-            margin-top: 16px;
-            padding: 12px;
+        .logo span {
+            color: #9b96ff
+        }
+
+        .badge {
+            padding: 8px 13px;
+            border-radius: 99px;
+            color: #667085;
+            background: #f2f4f7;
+            font-size: 13px
+        }
+
+        .admin-link {
+            margin-right: 12px;
+            padding: 8px 13px;
+            border: 1px solid #d4d1ff;
+            border-radius: 99px;
+            color: #5149e6;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .admin-link:hover { background: #f1f0ff; }
+
+        .wrap {
+            width: min(1120px, calc(100% - 48px));
+            margin: 48px auto
+        }
+
+        .hero {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #635bff;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .1em
+        }
+
+        h1 {
+            margin: 0;
+            font: 700 clamp(30px, 5vw, 48px) 'Space Grotesk';
+            letter-spacing: -.06em
+        }
+
+        h2 {
+            margin: 0 0 6px;
+            font: 700 22px 'Space Grotesk'
+        }
+
+        .muted {
+            color: #667085
+        }
+
+        .panel {
+            padding: 28px;
+            border: 1px solid #e7e9f1;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 12px 35px #26337d0b
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #dfe2ea;
+            border-radius: 11px;
+            font: inherit;
+            outline: none
+        }
+
+        .url-input:focus {
+            border-color: #635bff;
+            box-shadow: 0 0 0 4px #635bff18
+        }
+
+        .primary {
+            padding: 0 22px;
             border: 0;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
+            border-radius: 11px;
+            color: #fff;
+            background: #635bff;
+            font: 700 14px 'DM Sans';
+            cursor: pointer
         }
 
-        button:hover { background: #1d4ed8; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-        th { background: #f9fafb; font-size: 14px; }
-        td { font-size: 14px; }
-        td a { color: #2563eb; }
+        .primary:hover {
+            background: #5149e6
+        }
+
+        .result {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f1f0ff
+        }
+
+        .result a {
+            overflow: hidden;
+            color: #5149e6;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .copy {
+            padding: 8px 12px;
+            border: 1px solid #d4d1ff;
+            border-radius: 8px;
+            color: #5149e6;
+            background: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .table-panel {
+            margin-top: 24px;
+            overflow: hidden;
+            padding: 0
+        }
+
+        .table-head {
+            padding: 25px 28px 15px
+        }
+
+        .table-wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px
+        }
+
+        th,
+        td {
+            padding: 16px 28px;
+            border-top: 1px solid #eef0f4;
+            text-align: left;
+            font-size: 14px
+        }
+
+        th {
+            color: #667085;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .06em
+        }
+
+        .clicks { font-weight: 700; color: #172033; }
+
+        td a {
+            color: #635bff;
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .truncate {
+            max-width: 280px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .empty {
+            padding: 35px 28px;
+            color: #667085;
+            text-align: center
+        }
+
+        @media(max-width:650px) {
+            .wrap {
+                width: min(100% - 32px, 1120px);
+                margin: 32px auto
+            }
+
+            .hero {
+                display: block
+            }
+
+            .form-row {
+                display: block
+            }
+
+            .primary {
+                width: 100%;
+                margin-top: 12px;
+                padding: 14px
+            }
+
+            .panel {
+                padding: 20px
+            }
+
+            .nav {
+                padding: 0 16px
+            }
+        }
     </style>
 </head>
+
 <body>
-    <main class="card">
-        <h1>Short URL Generator</h1>
-        <form action="/url" method="POST">
-            <label for="url">Enter your URL</label>
-
-          <!--now name= "url" is basically that req.body.url that we are using in the post req -->
-            <input id="url" name="url" type="url" placeholder="https://example.com" required>
-            <button type="submit">Generate</button>
-        </form>
-           <% if(locals.id) { %>
-            <p> URL Generated: http://localhost:8001/<%= locals.id %> </p>
+    <nav class="nav">
+        <div class="logo">short<span>y</span>.</div>
+        <% if (locals.user && user.role === "ADMIN") { %>
+            <a class="admin-link" href="/admin">Admin Page</a>
         <% } %>
+        <span class="badge">Your dashboard</span>
+    </nav>
+    <main class="wrap">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Link management</p>
+                <h1>Make every link count.</h1>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Create a short link</h2>
+            <p class="muted">Paste a long URL and share a cleaner version.</p>
+            <form action="/url" method="POST">
+                <div class="form-row"><input class="url-input" id="url" name="url" type="url"
+                        placeholder="https://example.com/your-long-link" aria-label="Long URL" required>
+                        <button
+                        class="primary" type="submit">Shorten URL
+                        </button>
+                </div>
+            </form>
+            <% if (locals.id) { %>
+                <div class="result"><a id="shortLink" href="/<%= id %>">http://localhost:8001/<%= id %></a><button
+                        class="copy" type="button" onclick="copyLink()">Copy</button></div>
+                <% } %>
+        </section>
+        <section class="panel table-panel">
+            <div class="table-head">
+                <h2>Your links</h2>
+                <p class="muted">See how many times each link has been opened.</p>
+            </div>
+            <% if (locals.db && db.length) { %>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Short ID</th>
+                                <th>Destination</th>
+                                <th>Clicks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% db.forEach((url)=> { %><tr>
+                                    <td><a href="/<%= url.shortId %>">/<%= url.shortId %></a></td>
+                                    <td class="truncate" title="<%= url.redirectUlr %>">
+                                        <%= url.redirectUlr %>
+                                    </td>
+                                    <td class="clicks">
+                                        <%= url.visitHistory.length || 0 %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                    <div class="empty">You have not created any short links yet.</div>
+                    <% } %>
+        </section>
     </main>
+    <script>
+            function copyLink() { 
+                const link = document.getElementById('shortLink').href; 
 
-        <main class="card">
-        <h1>Short URL Analytics</h1>
-        <% if(locals.db) { %> <!--We are sending db variable from the home page route which is basically mongoDB model-->
-            <table>
-                <thead>
-                    <tr>
-                        <th>S. No.</th>
-                        <th>Column</th>
-                        <th>Link</th>
-                        <th>Redirect</th>
-                        <th>Clicks</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <% locals.db.forEach((url, index) => { %>
-                        <tr>
-                            <td><%= index + 1 %></td>
-                            <td><%= url.shortId %></td>
-                            <td><a href="/<%= url.shortId %>">/<%= url.shortId %></a></td>
-                            <td><%= url.redirectUlr %></td>
-                            <td><%= url.visitHistory.length || 0 %></td>
-                        </tr>
-                    <% }) %>
-                </tbody>
-            </table>
-       <% }  %> 
-    </main>
+                navigator.clipboard.writeText(link).then(() => { 
 
+                    const button = document.querySelector('.copy'); 
+                    button.textContent = 'Copied'; 
+                    setTimeout(() => button.textContent = 'Copy', 1500) 
+                }) 
+            }
+    </script>
 </body>
+
 </html>
