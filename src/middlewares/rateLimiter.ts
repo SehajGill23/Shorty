@@ -13,8 +13,9 @@ export const globalLimiter = rateLimit({
 });
 
 /**
- * Strict rate limiter tailored for Auth routes (Login / Signup).
- * Allows only 5 attempts every 5 minutes.
+ * Strict rate limiter for the routes that handle credentials
+ * (POST /user/login and POST /user/signup).
+ * Allows only 5 attempts every 5 minutes per IP, shared across both routes.
  */
 export const authLimiter = rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutes
@@ -22,7 +23,7 @@ export const authLimiter = rateLimit({
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   message: {
-    error: 'Too many login attempts. Please try again in 5 minutes.'
+    error: 'Too many attempts. Please try again in 5 minutes.'
   },
   // In Express with EJS/views, we can render a page instead of sending JSON:
   handler: (req, res, next, options) => {
