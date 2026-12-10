@@ -54,6 +54,14 @@ const handleUserLogin = async (req: Request, res: Response) => {
     const email = body.email
     const password = body.password
 
+    // Only accept plain strings. Without this, a body like { email: { $ne: "" } }
+    // would be passed to MongoDB as a query operator (NoSQL injection).
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+        return res.status(400).render("login", {
+            error: "Invalid Username or Password!"
+        });
+    }
+
     try {
         const user = await model.findOne({ email })
 
